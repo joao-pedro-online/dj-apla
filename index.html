@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJ APLA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --surface:#161616;
+    --surface-2:#1B1B1B;
+    --red:#C41E2B;
+    --red-dim:rgba(196,30,43,0.35);
+    --white:#F3F1EC;
+    --muted:#8F8F8F;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color:var(--ink);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  main{
+    max-width:480px;
+    margin:0 auto;
+    padding:50px 22px 44px;
+    position:relative;
+  }
+
+  .mark-corner{
+    position:absolute;
+    width:26px;
+    height:26px;
+    color:var(--red);
+    opacity:0.5;
+  }
+  .mark-corner.tl{top:14px;left:16px;}
+  .mark-corner.tr{top:14px;right:16px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding-bottom:20px;
+  }
+
+  .photo-frame{
+    position:relative;
+    width:200px;
+    height:240px;
+    border:1px solid var(--red-dim);
+    padding:5px;
+    margin-bottom:22px;
+  }
+  .photo-frame .inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+  .photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(1) contrast(1.2) brightness(0.85);
+  }
+  .photo-frame .tint{
+    position:absolute;
+    inset:0;
+    background:var(--red);
+    mix-blend-mode:multiply;
+    opacity:0.6;
+  }
+  .photo-frame .corner{
+    position:absolute;
+    width:16px;
+    height:16px;
+    color:var(--red);
+  }
+  .photo-frame .corner.tl{top:-2px;left:-2px;}
+  .photo-frame .corner.tr{top:-2px;right:-2px;}
+  .photo-frame .vlabel{
+    position:absolute;
+    top:50%;
+    right:6px;
+    transform:translateY(-50%) rotate(90deg);
+    transform-origin:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8px;
+    letter-spacing:2px;
+    color:var(--red);
+    white-space:nowrap;
+    opacity:0.85;
+  }
+  .photo-frame .code{
+    position:absolute;
+    bottom:4px;
+    left:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8px;
+    letter-spacing:1px;
+    color:rgba(243,241,236,0.55);
+  }
+
+  .wordmark{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(40px, 12vw, 54px);
+    letter-spacing:1px;
+    line-height:0.95;
+    margin:0;
+    text-transform:uppercase;
+    color:var(--white);
+    text-shadow:2px 0 var(--red), -1px 0 rgba(120,190,220,0.35);
+  }
+  .wordmark .spark{
+    display:inline-block;
+    width:0.45em;
+    height:0.45em;
+    margin-left:6px;
+    vertical-align:middle;
+    color:var(--red);
+  }
+
+  .tagline{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    font-size:11.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:10px 0 8px;
+    max-width:280px;
+  }
+
+  .genres{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 22px;
+  }
+
+  .socials{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .socials a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border:1px solid var(--red-dim);
+    color:var(--white);
+    transition:background .18s ease, border-color .18s ease;
+  }
+  .socials a:hover{background:rgba(196,30,43,0.12); border-color:var(--red);}
+  .socials svg{width:16px;height:16px;}
+
+  /* ---------- SECTIONS ---------- */
+  .links{
+    margin-top:36px;
+    border-top:1px solid var(--red-dim);
+  }
+  .track{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 4px;
+    border-bottom:1px solid var(--red-dim);
+    text-decoration:none;
+    color:var(--white);
+    transition:transform .18s ease, background .18s ease;
+  }
+  .track:hover{background:rgba(196,30,43,0.06); transform:translateX(4px);}
+  .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    width:24px;
+    flex-shrink:0;
+  }
+  .track .meta{display:flex; flex-direction:column; flex:1; min-width:0;}
+  .label{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--white);
+  }
+  .track .sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:3px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .arrow{font-size:15px; color:var(--red); flex-shrink:0; transition:transform .18s ease;}
+  .track:hover .arrow{transform:translate(3px,-3px);}
+
+  .player-block{padding:18px 4px 14px; border-bottom:1px solid var(--red-dim);}
+  .player-head{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+  .player-frame{border-radius:8px; overflow:hidden; border:1px solid var(--red-dim); background:var(--surface);}
+  .player-frame iframe{width:100%; display:block; border:0;}
+
+  .ig-block{padding:18px 4px; border-bottom:1px solid var(--red-dim);}
+  .ig-grid{display:flex; flex-direction:column; gap:16px; align-items:center;}
+  .ig-grid > div{width:100%; max-width:100%; border-radius:8px; overflow:hidden; border:1px solid var(--red-dim); background:var(--surface); display:flex; justify-content:center;}
+
+  /* ---------- BOOKING ---------- */
+  .booking{margin-top:8px; margin-bottom:20px;}
+  .cta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:18px 20px;
+    background:var(--red);
+    color:var(--white);
+    text-decoration:none;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+  }
+  .cta svg{width:16px; height:16px; flex-shrink:0;}
+
+  footer{
+    margin-top:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .barcode{display:flex; align-items:flex-end; gap:1px; height:14px;}
+  .barcode span{width:1.5px; background:var(--muted); opacity:0.6;}
+</style>
+</head>
+<body>
+<main>
+
+  <svg class="mark-corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><line x1="12" y1="0" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="24"/><line x1="0" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="24" y2="12"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+  <svg class="mark-corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/><line x1="12" y1="0" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="24"/><line x1="0" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="24" y2="12"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+
+  <section class="hero">
+
+    <div class="photo-frame">
+      <svg class="corner tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+      <svg class="corner tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+      <div class="inner">
+        <img src="https://media.bio.site/sites/cde9ee63-de8d-4ed9-bf5f-5a492ee9c99d/USejxzz5GWfNKeZvLZckBa.jpg" alt="DJ APLA">
+        <div class="tint"></div>
+      </div>
+      <span class="vlabel">PLAY THE RECORD</span>
+      <span class="code">APL24</span>
+    </div>
+
+    <h1 class="wordmark">DJ APLA
+      <svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+    </h1>
+    <p class="tagline">Tracking frequencies. Connecting people through sound and atmosphere.</p>
+    <p class="genres">BR Funk · Tech House · Jacksin House</p>
+
+    <div class="socials">
+      <a href="https://www.instagram.com/apl.abreu" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://open.spotify.com/intl-pt/artist/0MXl4hyMeylxoCOLrlYL9Q" target="_blank" rel="noopener" aria-label="Spotify">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.6 14.4c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.2-2.7c-.2.4-.7.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.9-1.2 8.7-.6 12 1.4.4.2.5.7.3 1zm.1-2.8C14.6 8.9 9 8.7 5.9 9.6c-.5.1-1-.2-1.1-.7-.1-.5.2-1 .7-1.1 3.6-1.1 9.8-.9 13.6 1.4.5.3.6.9.3 1.3-.3.4-.9.5-1.3.2z"/></svg>
+      </a>
+      <a href="https://soundcloud.com/aplabreu" target="_blank" rel="noopener" aria-label="SoundCloud">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 15.5v-3c0-.2.2-.4.4-.4s.4.2.4.4v3c0 .2-.2.4-.4.4s-.4-.2-.4-.4zm2-1v-4c0-.2.2-.4.4-.4s.4.2.4.4v4c0 .2-.2.4-.4.4s-.4-.2-.4-.4zm2 1.5V9c0-.2.2-.4.4-.4s.4.2.4.4v7c0 .2-.2.4-.4.4s-.4-.2-.4-.4zm2 .3V7.3c0-.2.2-.4.4-.4s.4.2.4.4v9c0 .2-.2.4-.4.4s-.4-.2-.4-.4zm2 .1V6c0-.2.2-.4.4-.4s.4.2.4.4v10.4c0 .2-.2.4-.4.4s-.4-.2-.4-.4zm2.2.1c-.2 0-.4-.2-.4-.4V5.4c0-.3.2-.5.5-.5.2 0 .4.1.4.3.4-.2.8-.3 1.3-.3 2.5 0 4.5 1.9 4.7 4.3.3-.1.6-.2 1-.2 1.6 0 3 1.3 3 3s-1.3 3-3 3H12.4c-.1 0-.2 0-.2-.1z"/></svg>
+      </a>
+    </div>
+
+  </section>
+
+  <div class="booking">
+    <a class="cta" href="https://wa.me/5511956476316" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.9-.4-1.9-1-2.7-1.9-.7-.8-1.2-1.6-1.5-2.2-.1-.3 0-.5.1-.6.2-.2.4-.5.6-.7.1-.2.1-.4 0-.6-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.8 2.2.8 2.7.6 3.1.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3 .9.9-2.9-.2-.3C3.9 15 3.4 13.5 3.4 12c0-4.7 3.9-8.6 8.6-8.6s8.6 3.9 8.6 8.6-3.9 8.6-8.6 8.6z"/></svg>
+      Contrate
+    </a>
+  </div>
+
+  <nav class="links">
+
+    <div class="player-block">
+      <div class="player-head"><span class="num">01</span><span class="label">Spotify</span></div>
+      <div class="player-frame">
+        <iframe src="https://open.spotify.com/embed/artist/0MXl4hyMeylxoCOLrlYL9Q?utm_source=generator&theme=0"
+          height="352" allowfullscreen loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+
+    <div class="ig-block">
+      <div class="player-head"><span class="num">02</span><span class="label">Instagram</span></div>
+      <div class="ig-grid">
+        <div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZoHbYTPFM-/" data-instgrm-version="14" style="margin:0;width:100%;"></blockquote></div>
+        <div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJtt89WAiML/" data-instgrm-version="14" style="margin:0;width:100%;"></blockquote></div>
+      </div>
+    </div>
+
+    <div class="player-block">
+      <div class="player-head"><span class="num">03</span><span class="label">SoundCloud</span></div>
+      <div class="player-frame">
+        <iframe src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/aplabreu&color=%23c41e2b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true"
+          height="300" allow="autoplay" loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </nav>
+
+  <footer>
+    <span>APL24</span>
+    <div class="barcode"><span style="height:14px"></span><span style="height:9px"></span><span style="height:14px"></span><span style="height:6px"></span><span style="height:14px"></span><span style="height:11px"></span><span style="height:14px"></span><span style="height:8px"></span><span style="height:14px"></span></div>
+    <span>@apl.abreu</span>
+  </footer>
+
+</main>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
